@@ -35,6 +35,37 @@ from pathlib import Path
 import pandas as pd
 import akshare as ak
 
+# ========== 网络修复：禁用代理 + 伪装浏览器请求头 ==========
+os.environ.pop("HTTP_PROXY", None)
+os.environ.pop("HTTPS_PROXY", None)
+os.environ.pop("http_proxy", None)
+os.environ.pop("https_proxy", None)
+
+# 让 akshare 的 requests 使用浏览器请求头
+import requests as _requests
+_original_get = _requests.get
+
+def _patched_get(url, **kwargs):
+    kwargs.setdefault("headers", {})
+    kwargs["headers"].update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://quote.eastmoney.com/",
+    })
+    kwargs.setdefault("timeout", 30)
+    return _original_get(url, **kwargs)
+
+_requests.get = _patched_get
+# ===========================================================
+import sys
+import time
+import json
+import logging
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+import akshare as ak
+
 # ============================ 配置参数 ============================
 # 数据保存目录（Mac 用户可改为 ~/Documents/csi1000_hist_data）
 OUTPUT_DIR = Path("./csi1000_hist_data")
