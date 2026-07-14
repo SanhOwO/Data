@@ -36,10 +36,10 @@ import akshare as ak
 
 # ============================ 配置参数 ============================
 OUTPUT_DIR = Path("./csi1000_hist_data")
-SLEEP_SECONDS = 5
+SLEEP_SECONDS = 4
 ADJUSTFLAG = "2"  # 2=前复权, 1=后复权, 3=不复权
-START_DATE = "19900101"
-END_DATE = "20500101"
+START_DATE = "2012-01-01"
+END_DATE = "2026-07-14"
 
 PROGRESS_FILE = OUTPUT_DIR / "_progress_baostock.json"
 LOG_FILE = OUTPUT_DIR / "_download_baostock.log"
